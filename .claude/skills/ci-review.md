@@ -8,7 +8,7 @@ consumed as DATA by the CI review prompt, layered on top of two things it does N
    severity rubric, and the post/verdict procedure.
 2. `mixins/connector.md` — generic baton-connector hygiene: file-context map, Client
    (C1-C8), Resource (R1-R13), Connector (N1-N4), HTTP Safety (H1-H5), Provisioning
-   (P1-P6), Breaking Changes (B1-B9), Forbidden Patterns (F1-F3), Config (G1-G4),
+   (P1-P6), Breaking Changes (B1-B9), Forbidden Patterns (F1-F4), Config (G1-G4),
    Documentation Staleness (D1-D4), Known Safe Patterns, Top Bug Detection, Dependency
    Checks.
 
