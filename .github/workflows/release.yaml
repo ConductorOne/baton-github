@@ -8,6 +8,12 @@ on:
 
 jobs:
   release:
+    # github-workflows#167: the binaries job uses contents:write + github.token.
+    permissions:
+      contents: write # Publish GitHub release assets in this repository.
+      id-token: write # Called signing/publishing jobs use OIDC for Sigstore/AWS.
+      actions: read # Resolve the workflow run and collect failure diagnostics.
+      checks: read # Read failed check-run annotations.
     uses: ConductorOne/github-workflows/.github/workflows/release.yaml@v4
     with:
       tag: ${{ github.ref_name }}
