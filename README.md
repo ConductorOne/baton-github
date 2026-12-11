@@ -4,7 +4,7 @@
 
 `baton-github` is a connector for GitHub built using the [Baton SDK](https://github.com/conductorone/baton-sdk). It communicates with the GitHub API to sync data about which teams and users have access to various repositories within an organization.
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more about the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more about the project in general.
 
 # Getting Started
 
@@ -21,13 +21,12 @@ baton resources
 
 ```
 docker run --rm -v $(pwd):/out -e BATON_TOKEN=githubAccessToken public.ecr.aws/conductorone/baton-github:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-github/cmd/baton-github@main
 
 BATON_TOKEN=githubAccessToken baton-github
