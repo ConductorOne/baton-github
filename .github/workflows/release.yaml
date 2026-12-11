@@ -1,10 +1,12 @@
 # This file is managed by baton-admin. DO NOT EDIT!!!
+# Releases run only for pushed v* version tags; final versions must be on the default branch.
+# The reusable workflow refuses anything else; see docs/RELEASE_RULES.md in ductone/connector-registry-api.
 name: Release
 
 on:
   push:
     tags:
-      - "*"
+      - "v*"
 
 jobs:
   release:
