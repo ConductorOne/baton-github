@@ -110,6 +110,11 @@ func (o *appResourceType) List(
 
 	var rv []*v2.Resource
 	for _, installation := range installations.Installations {
+		// GitHub can return null entries in the installations array, which
+		// go-github decodes as nil. Skip them rather than panicking.
+		if installation == nil {
+			continue
+		}
 		resource, err := appResource(ctx, installation, parentID)
 		if err != nil {
 			return nil, &resourceSdk.SyncOpResults{
