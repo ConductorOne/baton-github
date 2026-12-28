@@ -7,6 +7,8 @@ import (
 	v2 "github.com/conductorone/baton-sdk/pb/c1/connector/v2"
 	resourceSdk "github.com/conductorone/baton-sdk/pkg/types/resource"
 	"github.com/google/go-github/v93/github"
+	"github.com/grpc-ecosystem/go-grpc-middleware/logging/zap/ctxzap"
+	"go.uber.org/zap"
 )
 
 // appResource builds a GitHub App resource from one organization installation.
@@ -109,7 +111,14 @@ func (o *appResourceType) List(
 	}
 
 	var rv []*v2.Resource
+	nullInstallations := 0
 	for _, installation := range installations.Installations {
+		// GitHub can return null entries in the installations array, which
+		// go-github decodes as nil. Skip them rather than panicking.
+		if installation == nil {
+			nullInstallations++
+			continue
+		}
 		resource, err := appResource(ctx, installation, parentID)
 		if err != nil {
 			return nil, &resourceSdk.SyncOpResults{
@@ -118,6 +127,14 @@ func (o *appResourceType) List(
 			}, err
 		}
 		rv = append(rv, resource)
+	}
+
+	if nullInstallations > 0 {
+		ctxzap.Extract(ctx).Debug("github-connector: skipped null app installations",
+			zap.String("org", orgName),
+			zap.Int("page", page),
+			zap.Int("null_installations", nullInstallations),
+		)
 	}
 
 	return rv, &resourceSdk.SyncOpResults{
